@@ -1031,7 +1031,7 @@
       margin-top: 20px;
     }
 
-    /* ---- A. Main screen: teaser as a living poster ---- */
+    /* ---- A. Main screen: the official video as a living poster ---- */
     .reel-screen {
       position: relative;
       display: block;
@@ -1076,7 +1076,8 @@
       outline-offset: 3px;
     }
 
-    .reel-loop {
+    .reel-loop,
+    .reel-poster {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -1150,19 +1151,17 @@
       transform: scale(1.06);
     }
 
-    /* ---- B. Interview scrub card ---- */
-    .reel-interview {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+    /* ---- B. Film row: live reel + interview cards ---- */
+    .reel-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(28px, 4vw, 56px);
       margin-top: clamp(40px, 6vw, 72px);
     }
 
     .reel-card {
       position: relative;
-      flex: 0 0 clamp(320px, 42vw, 440px);
-      max-width: 100%;
+      width: 100%;
       aspect-ratio: 16 / 9;
       border: 1px solid rgba(205, 164, 95, .28);
       border-radius: 3px;
@@ -1288,8 +1287,8 @@
       background: linear-gradient(90deg, var(--gold), var(--gold2));
     }
 
-    .reel-interview-copy {
-      flex: 1 1 300px;
+    .reel-item-copy {
+      margin-top: 18px;
     }
 
     .reel-label {
@@ -1376,6 +1375,23 @@
       object-fit: contain;
       background: #000;
       z-index: 0;
+    }
+
+    /* YouTube embed mode: the iframe brings its own chrome, so the native
+       video element and the custom control bar stand down. */
+    .reel-embed {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      z-index: 1;
+      background: #000;
+    }
+
+    .reel-frame.embed .reel-video,
+    .reel-frame.embed .reel-controls {
+      display: none;
     }
 
     .reel-spinner {
@@ -1544,8 +1560,8 @@
     }
 
     @media (max-width: 700px) {
-      .reel-card {
-        flex-basis: 100%;
+      .reel-row {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -2676,40 +2692,57 @@
       <div class="reel-head">
         <p class="eyebrow reveal"><span class="num">02</span><span class="bar"></span>On Film</p>
         <h2 class="display metal reveal d1">The Reel</h2>
-        <p class="body-text reveal d2" style="max-width:540px;">Shot live. No backing tracks. This is what
-          you&rsquo;re booking.</p>
+        <p class="body-text reveal d2" style="max-width:540px;">The &ldquo;Beautiful Life&rdquo; video &mdash; plus
+          the band, live and unfiltered.</p>
       </div>
 
-      <!-- A. Main screen — the teaser as a living poster -->
+      <!-- A. Main screen — the Beautiful Life official video -->
       <div class="reel-screen reveal d1" id="reelMain" role="button" tabindex="0"
-        aria-label="Play The Reel — Dixon Hall live teaser, 1 minute 49 seconds">
-        <video class="reel-loop" id="reelLoop" muted loop playsinline preload="none" aria-hidden="true"
-          poster="assets/reel/teaser-poster.jpg" data-src="assets/reel/loop.mp4"></video>
+        aria-label="Play Beautiful Life — official music video, 3 minutes 54 seconds">
+        <img class="reel-poster" src="https://i.ytimg.com/vi/5AKRNcBj3Zk/maxresdefault.jpg" alt="" aria-hidden="true"
+          loading="lazy" decoding="async">
         <div class="reel-screen-grad"></div>
         <div class="reel-screen-cta">
           <span class="reel-play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
-          <span class="reel-watch">Watch the Reel</span>
-          <span class="reel-sub">Dixon Hall &mdash; Live &middot; 1:49</span>
+          <span class="reel-watch">Watch the Video</span>
+          <span class="reel-sub">Beautiful Life &mdash; Official Music Video &middot; 3:54</span>
         </div>
       </div>
 
-      <!-- B. The Interview — scrub card row -->
-      <div class="reel-interview">
-        <div class="reel-card reveal" id="reelInterviewCard" role="button" tabindex="0"
-          aria-label="Play The Interview — Dixon Hall, 9 minutes">
-          <img class="reel-card-poster" src="assets/reel/interview-poster.jpg"
-            alt="John Dixon Hall Jr. and Terry Glaze sit down for an interview">
-          <div class="reel-card-sprite" id="reelSprite" aria-hidden="true"></div>
-          <div class="reel-card-grad"></div>
-          <span class="reel-card-badge">Interview</span>
-          <span class="reel-card-hint" id="reelHint">Slide to scrub</span>
-          <span class="reel-card-play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
-          <div class="reel-card-tick"><span id="reelTick"></span></div>
+      <!-- B. The band on film — live reel + interview -->
+      <div class="reel-row">
+        <div class="reel-item">
+          <div class="reel-card reveal" id="reelTeaserCard" role="button" tabindex="0"
+            aria-label="Play the live reel — Dixon Hall on stage, 1 minute 49 seconds">
+            <video class="reel-loop" id="reelLoop" muted loop playsinline preload="none" aria-hidden="true"
+              poster="assets/reel/teaser-poster.jpg" data-src="assets/reel/loop.mp4"></video>
+            <div class="reel-card-grad"></div>
+            <span class="reel-card-badge">Live</span>
+            <span class="reel-card-play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+          </div>
+          <div class="reel-item-copy">
+            <p class="reel-label reveal d1">The Live Reel</p>
+            <p class="body-text reveal d2">Shot live. No backing tracks. This is what you&rsquo;re booking.
+              <span class="reel-dim">1:49.</span></p>
+          </div>
         </div>
-        <div class="reel-interview-copy">
-          <p class="reel-label reveal d1">The Interview</p>
-          <p class="body-text reveal d2" style="max-width:420px;">The story behind No Limit Country &mdash; John and
-            Terry sit down. <span class="reel-dim">9 min.</span></p>
+        <div class="reel-item">
+          <div class="reel-card reveal" id="reelInterviewCard" role="button" tabindex="0"
+            aria-label="Play The Interview — Dixon Hall, 9 minutes">
+            <img class="reel-card-poster" src="assets/reel/interview-poster.jpg"
+              alt="John Dixon Hall Jr. and Terry Glaze sit down for an interview">
+            <div class="reel-card-sprite" id="reelSprite" aria-hidden="true"></div>
+            <div class="reel-card-grad"></div>
+            <span class="reel-card-badge">Interview</span>
+            <span class="reel-card-hint" id="reelHint">Slide to scrub</span>
+            <span class="reel-card-play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+            <div class="reel-card-tick"><span id="reelTick"></span></div>
+          </div>
+          <div class="reel-item-copy">
+            <p class="reel-label reveal d1">The Interview</p>
+            <p class="body-text reveal d2">The story behind No Limit Country &mdash; John and
+              Terry sit down. <span class="reel-dim">9 min.</span></p>
+          </div>
         </div>
       </div>
     </div>
@@ -2740,6 +2773,21 @@
       </div>
       <button class="reel-close" id="reelClose" type="button" aria-label="Close video"><svg class="ic" aria-hidden="true"><use href="#i-xmark"/></svg></button>
     </div>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "Beautiful Life — Official Music Video",
+      "description": "The official music video for \"Beautiful Life,\" the debut single from Dixon Hall — No Limit Country.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/5AKRNcBj3Zk/maxresdefault.jpg",
+      "uploadDate": "2026-08-07",
+      "duration": "PT3M54S",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/5AKRNcBj3Zk",
+      "contentUrl": "https://www.youtube.com/watch?v=5AKRNcBj3Zk",
+      "publisher": { "@id": "https://www.dixonhallmusic.com/#band" }
+    }
+    </script>
   </section>
 
   <!-- ABOUT -->
@@ -3077,7 +3125,7 @@
   <!-- THE REEL — cinematic video section -->
   <script>
     (function () {
-      var REEL_ENABLED = false; // set true to bring The Reel back (section + numbering restore automatically)
+      var REEL_ENABLED = true; // set false to hide The Reel (section + numbering self-heal automatically)
 
       /* When off: hide the section via body.reel-off, renumber the remaining sections
          01,02,… in DOM order, and skip ALL reel init below (no src, no observers, no listeners). */
@@ -3093,10 +3141,15 @@
 
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* Full-length playback hotlinks the Wistia 1080p delivery URLs (never downloaded into the repo). */
+      /* "single" is the official YouTube video (played via embed — a `yt` id instead of `src`).
+         The live reel + interview hotlink the Wistia 1080p delivery URLs (never downloaded into the repo). */
       var VIDEOS = {
+        single: {
+          title: 'Beautiful Life',
+          yt: '5AKRNcBj3Zk'
+        },
         teaser: {
-          title: 'The Reel',
+          title: 'The Live Reel',
           src: 'https://embed-ssl.wistia.com/deliveries/66b3626fc774596f172947e65850e9e498bd5363.bin',
           poster: 'assets/reel/teaser-poster.jpg'
         },
@@ -3110,6 +3163,7 @@
 
       var loop = document.getElementById('reelLoop');
       var mainScreen = document.getElementById('reelMain');
+      var teaserCard = document.getElementById('reelTeaserCard');
       var card = document.getElementById('reelInterviewCard');
       var sprite = document.getElementById('reelSprite');
       var tick = document.getElementById('reelTick');
@@ -3129,6 +3183,7 @@
       var errorEl = document.getElementById('reelError');
 
       var currentKey = null;
+      var embed = null;
       var lastFocus = null;
       var idleTimer = null;
       var seeking = false;
@@ -3140,7 +3195,7 @@
         return m + ':' + (s < 10 ? '0' : '') + s;
       }
 
-      /* =============== A. Main screen: lazy ambient loop =============== */
+      /* =============== A. Live-reel card: lazy ambient loop =============== */
       var loopLoaded = false;
       function startLoop() {
         if (loopLoaded || !loop) return;
@@ -3150,14 +3205,14 @@
         if (p && p.catch) p.catch(function () { });
       }
       if (loop && !reduceMotion) {
-        if ('IntersectionObserver' in window && mainScreen) {
+        if ('IntersectionObserver' in window && teaserCard) {
           var lio = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
               if (e.isIntersecting) startLoop();
               else if (loopLoaded) loop.pause();
             });
           }, { rootMargin: '200px 0px 200px 0px', threshold: 0.01 });
-          lio.observe(mainScreen);
+          lio.observe(teaserCard);
         } else {
           startLoop();
         }
@@ -3225,8 +3280,18 @@
       }
 
       if (mainScreen) {
-        mainScreen.addEventListener('click', function () { openTheater('teaser'); });
+        mainScreen.addEventListener('click', function () { openTheater('single'); });
         mainScreen.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault();
+            openTheater('single');
+          }
+        });
+      }
+
+      if (teaserCard) {
+        teaserCard.addEventListener('click', function () { openTheater('teaser'); });
+        teaserCard.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
             e.preventDefault();
             openTheater('teaser');
@@ -3303,24 +3368,38 @@
         errorEl.hidden = true;
         frame.classList.remove('idle');
         frame.classList.add('buffering');
-        video.poster = v.poster;
-        video.muted = false;
-        video.src = v.src;
-        video.load();
+        if (v.yt) {
+          frame.classList.add('embed');
+          embed = document.createElement('iframe');
+          embed.className = 'reel-embed';
+          embed.src = 'https://www.youtube-nocookie.com/embed/' + v.yt + '?autoplay=1&playsinline=1&rel=0&color=white';
+          embed.title = v.title + ' — Dixon Hall';
+          embed.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
+          embed.setAttribute('allowfullscreen', '');
+          embed.addEventListener('load', function () { frame.classList.remove('buffering'); });
+          frame.appendChild(embed);
+        } else {
+          video.poster = v.poster;
+          video.muted = false;
+          video.src = v.src;
+          video.load();
+        }
         theater.classList.add('show');
         document.body.classList.add('reel-lock');
         void theater.offsetWidth;
         theater.classList.add('open');
-        var p = video.play();
-        if (p && p.catch) p.catch(function () { setPlayIcon(false); });
-        setPlayIcon(!video.paused);
-        setMuteIcon();
-        showControls();
+        if (!v.yt) {
+          var p = video.play();
+          if (p && p.catch) p.catch(function () { setPlayIcon(false); });
+          setPlayIcon(!video.paused);
+          setMuteIcon();
+          showControls();
+        }
         setTimeout(function () { if (closeBtn) closeBtn.focus(); }, 60);
       }
       function closeTheater() {
         if (!theater || !theater.classList.contains('show')) return;
-        if (currentKey) resumeAt[currentKey] = video.currentTime || 0;
+        if (currentKey && !VIDEOS[currentKey].yt) resumeAt[currentKey] = video.currentTime || 0;
         video.pause();
         if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
         theater.classList.remove('open');
@@ -3332,6 +3411,12 @@
           finished = true;
           theater.classList.remove('show');
           frame.classList.remove('buffering');
+          if (embed) {
+            /* Dropping the iframe is what actually stops YouTube playback. */
+            if (embed.parentNode) embed.parentNode.removeChild(embed);
+            embed = null;
+            frame.classList.remove('embed');
+          }
           video.removeAttribute('src');
           video.load();
           theater.removeEventListener('transitionend', done);
@@ -3385,10 +3470,9 @@
 
         document.addEventListener('keydown', function (e) {
           if (!theater.classList.contains('show')) return;
+          if (e.key === 'Escape') { closeTheater(); return; }
+          if (embed) return; /* the YouTube embed owns every other key */
           switch (e.key) {
-            case 'Escape':
-              closeTheater();
-              break;
             case ' ':
             case 'Spacebar':
               e.preventDefault();

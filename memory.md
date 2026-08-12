@@ -15,7 +15,8 @@ Genre: modern country with soul, storytelling, southern rock energy.
 - New single **"Beautiful Life"** — out Fri **7.31.26**.
 - Debut EP recorded in Nashville (band photo is shot at the Parthenon replica, Nashville).
 - Booking: **john@johndixonhalljr.com**
-- Socials: IG/FB **@dixonhallband**, TikTok **@johndixonhalljr**. (No confirmed Spotify/YouTube yet — pre-release.)
+- Socials: IG/FB **@dixonhallband**, TikTok **@johndixonhalljr**, YouTube **@dixonhallband** (live since the video dropped).
+- Official **"Beautiful Life" music video** on YouTube 8.7.26: `youtu.be/5AKRNcBj3Zk` (3:54). Featured on the site in The Reel.
 - Current live site: dixonhallmusic.com (looks like a hosted builder — we're rebuilding custom).
 
 ## Decisions
@@ -27,7 +28,7 @@ Genre: modern country with soul, storytelling, southern rock energy.
 - Type: **Anton** (heavy condensed display) × **Marcellus / Marcellus SC** (serif labels + nav) × **Barlow** (body). Metallic silver gradient on display headings echoes the crest.
 - Palette: `--bg #0a0705`, `--bg2 #060402`, cream `#e7ddcb`, gold `#cda45f`→`#e9c17e`.
 - Rules followed (frontend-design + ui-ux-pro-max skills): one hero element per section, 112px+ section rhythm, contained centered width (~1180px), no parallax, sharp corners, restraint. Scroll-reveals via IntersectionObserver.
-- Sections (single page, anchors = nav): Hero → Music/Single (Beautiful Life + live countdown to 7.31.26 + cover-art card) → About (bio + Hall/Glaze member cards) → Shows (tour ledger) → Media (photo + crest tile + follow) → Store (5 merch cards, placeholder note) → Fan Club newsletter → footer.
+- Sections (single page, anchors = nav): Hero → Music/Single (Beautiful Life + live countdown to 7.31.26 + cover-art card) → The Reel (Beautiful Life video main screen + Live Reel/Interview cards; was kill-switched, ON since 2026-08-12) → About (bio + Hall/Glaze member cards) → Shows (tour ledger) → Media (photo + crest tile + follow) → Store (5 merch cards, placeholder note) → Fan Club newsletter → footer.
 - **Listen Now** is NOT pinned — it scrolls with the hero nav and docks as the **last item** in the sticky top bar (gold CTA). Order: Home·Music·About·Shows·Media·Store·Listen Now.
 
 ## Stubs / to wire later
@@ -42,4 +43,5 @@ The Claude preview screenshot tool renders **black** whenever a `position:fixed`
 **Scenes, not posters.** Branded poster graphics = "boring" for feed engagement, even good ones. What works: photorealistic scenes where the gig info is IN the scene (hand-painted tailgate sign, bar chalkboard, coaster among crabs). Three proven lanes: cinematic Americana still · humor/animal (dog in cowboy hat) · Baltimore local pride (crabs/Old Bay/Natty Boh/Sagamore). Captions: short + gritty + tag-a-friend hook, no emojis. Pipeline: gpt-image-2-kie skill, JSON prompts, quoted in-scene text, 1:1 @ 1K drafts → 2K for the keeper, image+txt pairs in `media/`. Reference examples: `media/fb-jul8-truck|dog|crabs.*`. Posters (`dixon-hall-admirals-cup-jul8*`) reserved for print/story use.
 
 ## Status
-Full site built + responsive + verified. **GitHub: `anrob/dixon-hall-music` (private), branch `main`** — pushed 2026-07-02. Vercel deploy still staged for Fresh's go.
+Full site built + responsive + verified. **GitHub: `anrob/dixon-hall-music` (private)**. LIVE at dixonhallmusic.com — Vercel is git-connected to `main` (root = `site/`), pushes auto-deploy (see HANDOFF.md).
+**2026-08-12:** The Reel is ON with the "Beautiful Life" official video as the main screen (YouTube embed) + Live Reel/Interview cards. On branch `claude/dixon-hall-video-g1vtok` — goes live when Fresh merges to `main`.
