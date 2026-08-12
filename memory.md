@@ -20,6 +20,7 @@ Genre: modern country with soul, storytelling, southern rock energy.
 - Current live site: dixonhallmusic.com (looks like a hosted builder — we're rebuilding custom).
 
 ## Decisions
+- **One video on the site** (Fresh, 2026-08-12): The Reel carries ONLY the official "Beautiful Life" video. The old Wistia live-teaser + interview cards, the custom native player, and `site/assets/reel/` were removed — recover from commit `361a72a` if films ever come back.
 - **Own repo**, not monorepo (deployable client site → repo-per-project rule). Gitignored from FreshOS.
 - Dark/cinematic brand — the usual light-theme default is intentionally waived here.
 - Hero uses the baked `hero-mock.png` art plate (crest + tagline are in the image). A future option is rebuilding v2 with live text for crisper mobile/SEO — noted, not done.
@@ -28,7 +29,7 @@ Genre: modern country with soul, storytelling, southern rock energy.
 - Type: **Anton** (heavy condensed display) × **Marcellus / Marcellus SC** (serif labels + nav) × **Barlow** (body). Metallic silver gradient on display headings echoes the crest.
 - Palette: `--bg #0a0705`, `--bg2 #060402`, cream `#e7ddcb`, gold `#cda45f`→`#e9c17e`.
 - Rules followed (frontend-design + ui-ux-pro-max skills): one hero element per section, 112px+ section rhythm, contained centered width (~1180px), no parallax, sharp corners, restraint. Scroll-reveals via IntersectionObserver.
-- Sections (single page, anchors = nav): Hero → Music/Single (Beautiful Life + live countdown to 7.31.26 + cover-art card) → The Reel (Beautiful Life video main screen + Live Reel/Interview cards; was kill-switched, ON since 2026-08-12) → About (bio + Hall/Glaze member cards) → Shows (tour ledger) → Media (photo + crest tile + follow) → Store (5 merch cards, placeholder note) → Fan Club newsletter → footer.
+- Sections (single page, anchors = nav): Hero → Music/Single (Beautiful Life + live countdown to 7.31.26 + cover-art card) → The Reel (the Beautiful Life video, YouTube embed theater; was kill-switched, ON since 2026-08-12) → About (bio + Hall/Glaze member cards) → Shows (tour ledger) → Media (photo + crest tile + follow) → Store (5 merch cards, placeholder note) → Fan Club newsletter → footer.
 - **Listen Now** is NOT pinned — it scrolls with the hero nav and docks as the **last item** in the sticky top bar (gold CTA). Order: Home·Music·About·Shows·Media·Store·Listen Now.
 
 ## Stubs / to wire later
@@ -44,4 +45,4 @@ The Claude preview screenshot tool renders **black** whenever a `position:fixed`
 
 ## Status
 Full site built + responsive + verified. **GitHub: `anrob/dixon-hall-music` (private)**. LIVE at dixonhallmusic.com — Vercel is git-connected to `main` (root = `site/`), pushes auto-deploy (see HANDOFF.md).
-**2026-08-12:** The Reel is ON with the "Beautiful Life" official video as the main screen (YouTube embed) + Live Reel/Interview cards. On branch `claude/dixon-hall-video-g1vtok` — goes live when Fresh merges to `main`.
+**2026-08-12:** The Reel is ON, single-film: the "Beautiful Life" official video (YouTube embed theater). On branch `claude/dixon-hall-video-g1vtok` — goes live when Fresh merges to `main`.

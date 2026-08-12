@@ -1076,7 +1076,6 @@
       outline-offset: 3px;
     }
 
-    .reel-loop,
     .reel-poster {
       position: absolute;
       inset: 0;
@@ -1151,160 +1150,7 @@
       transform: scale(1.06);
     }
 
-    /* ---- B. Film row: live reel + interview cards ---- */
-    .reel-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(28px, 4vw, 56px);
-      margin-top: clamp(40px, 6vw, 72px);
-    }
-
-    .reel-card {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 1px solid rgba(205, 164, 95, .28);
-      border-radius: 3px;
-      overflow: hidden;
-      background: #0a0806;
-      cursor: pointer;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
-      touch-action: pan-y;
-    }
-
-    .reel-card:focus-visible {
-      outline: 1px solid var(--gold2);
-      outline-offset: 3px;
-    }
-
-    .reel-card-poster {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
-
-    .reel-card-sprite {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background-image: url('assets/reel/interview-sprite.jpg');
-      background-repeat: no-repeat;
-      background-size: 600% 500%;
-      background-position: 0% 0%;
-      opacity: 0;
-      transition: opacity .25s ease;
-    }
-
-    .reel-card.scrubbing .reel-card-sprite {
-      opacity: 1;
-    }
-
-    .reel-card-grad {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: linear-gradient(0deg, rgba(6, 4, 2, .72), rgba(6, 4, 2, 0) 52%);
-    }
-
-    .reel-card-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 3;
-      font-family: var(--serifsc);
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      font-size: 10px;
-      color: var(--gold2);
-      border: 1px solid rgba(205, 164, 95, .5);
-      padding: 5px 10px;
-    }
-
-    .reel-card-hint {
-      position: absolute;
-      left: 13px;
-      bottom: 12px;
-      z-index: 3;
-      font-family: var(--serifsc);
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      font-size: 10px;
-      color: var(--cream);
-      opacity: .9;
-      transition: opacity .4s ease;
-      pointer-events: none;
-    }
-
-    .reel-card.touched .reel-card-hint {
-      opacity: 0;
-    }
-
-    .reel-card-play {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      z-index: 3;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(205, 164, 95, .55);
-      background: rgba(6, 4, 2, .32);
-      display: grid;
-      place-items: center;
-      color: var(--gold2);
-      font-size: 13px;
-      pointer-events: none;
-      transition: background .3s ease, border-color .3s ease;
-    }
-
-    .reel-card:hover .reel-card-play {
-      border-color: var(--gold2);
-      background: rgba(205, 164, 95, .18);
-    }
-
-    .reel-card-play .ic {
-      margin-left: 2px;
-    }
-
-    .reel-card-tick {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 4;
-      height: 2px;
-      background: rgba(231, 221, 203, .15);
-    }
-
-    .reel-card-tick span {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--gold2));
-    }
-
-    .reel-item-copy {
-      margin-top: 18px;
-    }
-
-    .reel-label {
-      font-family: var(--serifsc);
-      text-transform: uppercase;
-      letter-spacing: .28em;
-      color: var(--gold);
-      font-size: 14px;
-      margin: 0 0 14px;
-    }
-
-    .reel-dim {
-      color: var(--muted);
-    }
-
-    /* ---- C. Theater: lights-down lightbox ---- */
+    /* ---- B. Theater: lights-down lightbox ---- */
     .reel-theater {
       position: fixed;
       inset: 0;
@@ -1367,31 +1213,14 @@
       box-shadow: 0 40px 120px rgba(0, 0, 0, .7);
     }
 
-    .reel-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000;
-      z-index: 0;
-    }
-
-    /* YouTube embed mode: the iframe brings its own chrome, so the native
-       video element and the custom control bar stand down. */
+    /* The YouTube iframe fills the frame and brings its own chrome. */
     .reel-embed {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
-      z-index: 1;
       background: #000;
-    }
-
-    .reel-frame.embed .reel-video,
-    .reel-frame.embed .reel-controls {
-      display: none;
     }
 
     .reel-spinner {
@@ -1421,120 +1250,6 @@
       }
     }
 
-    .reel-error {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 8%;
-      background: #0a0806;
-      font-family: var(--serif);
-      color: var(--cream);
-      font-size: clamp(16px, 2vw, 20px);
-      letter-spacing: .02em;
-    }
-
-    .reel-error[hidden] {
-      display: none;
-    }
-
-    .reel-controls {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      gap: clamp(8px, 1.4vw, 16px);
-      padding: clamp(10px, 1.6vw, 16px) clamp(12px, 1.8vw, 20px);
-      background: linear-gradient(0deg, rgba(6, 4, 2, .92), rgba(6, 4, 2, 0));
-      transition: opacity .3s ease, transform .3s ease;
-    }
-
-    .reel-frame.idle .reel-controls {
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-    }
-
-    .reel-ctrl {
-      -webkit-appearance: none;
-      appearance: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--cream);
-      font-size: 16px;
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 2px;
-      flex: 0 0 auto;
-      transition: color .2s ease;
-    }
-
-    .reel-ctrl:hover {
-      color: var(--gold2);
-    }
-
-    .reel-time {
-      font-family: var(--serifsc);
-      letter-spacing: .1em;
-      font-size: 12px;
-      color: var(--cream);
-      white-space: nowrap;
-      flex: 0 0 auto;
-    }
-
-    .reel-progress {
-      position: relative;
-      flex: 1 1 auto;
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(231, 221, 203, .15);
-      cursor: pointer;
-      touch-action: none;
-      transition: height .2s ease;
-    }
-
-    .reel-progress-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 0%;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--gold2));
-    }
-
-    .reel-progress-head {
-      position: absolute;
-      top: 50%;
-      left: 0%;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--gold2);
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      box-shadow: 0 0 8px rgba(205, 164, 95, .6);
-      transition: opacity .2s ease;
-      pointer-events: none;
-    }
-
-    .reel-progress:hover {
-      height: 6px;
-    }
-
-    .reel-progress:hover .reel-progress-head,
-    .reel-progress:focus-visible .reel-progress-head {
-      opacity: 1;
-    }
-
     .reel-close {
       position: fixed;
       top: clamp(14px, 2.5vw, 26px);
@@ -1559,21 +1274,11 @@
       background: rgba(6, 4, 2, .72);
     }
 
-    @media (max-width: 700px) {
-      .reel-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
     @media (max-width: 480px) {
       .reel-play {
         width: 60px;
         height: 60px;
         font-size: 18px;
-      }
-
-      .reel-time {
-        font-size: 11px;
       }
     }
 
@@ -2692,8 +2397,7 @@
       <div class="reel-head">
         <p class="eyebrow reveal"><span class="num">02</span><span class="bar"></span>On Film</p>
         <h2 class="display metal reveal d1">The Reel</h2>
-        <p class="body-text reveal d2" style="max-width:540px;">The &ldquo;Beautiful Life&rdquo; video &mdash; plus
-          the band, live and unfiltered.</p>
+        <p class="body-text reveal d2" style="max-width:540px;">The debut single, on film.</p>
       </div>
 
       <!-- A. Main screen — the Beautiful Life official video -->
@@ -2709,66 +2413,19 @@
         </div>
       </div>
 
-      <!-- B. The band on film — live reel + interview -->
-      <div class="reel-row">
-        <div class="reel-item">
-          <div class="reel-card reveal" id="reelTeaserCard" role="button" tabindex="0"
-            aria-label="Play the live reel — Dixon Hall on stage, 1 minute 49 seconds">
-            <video class="reel-loop" id="reelLoop" muted loop playsinline preload="none" aria-hidden="true"
-              poster="assets/reel/teaser-poster.jpg" data-src="assets/reel/loop.mp4"></video>
-            <div class="reel-card-grad"></div>
-            <span class="reel-card-badge">Live</span>
-            <span class="reel-card-play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
-          </div>
-          <div class="reel-item-copy">
-            <p class="reel-label reveal d1">The Live Reel</p>
-            <p class="body-text reveal d2">Shot live. No backing tracks. This is what you&rsquo;re booking.
-              <span class="reel-dim">1:49.</span></p>
-          </div>
-        </div>
-        <div class="reel-item">
-          <div class="reel-card reveal" id="reelInterviewCard" role="button" tabindex="0"
-            aria-label="Play The Interview — Dixon Hall, 9 minutes">
-            <img class="reel-card-poster" src="assets/reel/interview-poster.jpg"
-              alt="John Dixon Hall Jr. and Terry Glaze sit down for an interview">
-            <div class="reel-card-sprite" id="reelSprite" aria-hidden="true"></div>
-            <div class="reel-card-grad"></div>
-            <span class="reel-card-badge">Interview</span>
-            <span class="reel-card-hint" id="reelHint">Slide to scrub</span>
-            <span class="reel-card-play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
-            <div class="reel-card-tick"><span id="reelTick"></span></div>
-          </div>
-          <div class="reel-item-copy">
-            <p class="reel-label reveal d1">The Interview</p>
-            <p class="body-text reveal d2">The story behind No Limit Country &mdash; John and
-              Terry sit down. <span class="reel-dim">9 min.</span></p>
-          </div>
-        </div>
-      </div>
     </div>
 
-    <!-- C. The Theater — lights-down lightbox -->
-    <div class="reel-theater" id="reelTheater" role="dialog" aria-modal="true" aria-label="Video player">
+    <!-- C. The Theater — lights-down lightbox. The YouTube embed is injected
+         on open and removed on close (removal is what stops playback). -->
+    <div class="reel-theater" id="reelTheater" role="dialog" aria-modal="true"
+      aria-label="Beautiful Life — video player">
       <div class="reel-theater-inner">
         <div class="reel-theater-head">
           <span class="reel-theater-eyebrow">Dixon Hall</span>
-          <span class="reel-theater-title" id="reelTheaterTitle">The Reel</span>
+          <span class="reel-theater-title">Beautiful Life</span>
         </div>
         <div class="reel-frame" id="reelFrame">
-          <video class="reel-video" id="reelVideo" playsinline preload="metadata"></video>
-          <div class="reel-spinner" id="reelSpinner"></div>
-          <div class="reel-error" id="reelError" hidden>Film unavailable &mdash; watch on our socials.</div>
-          <div class="reel-controls" id="reelControls">
-            <button class="reel-ctrl" id="reelPlayBtn" type="button" aria-label="Play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
-            <span class="reel-time"><span id="reelCur">0:00</span> / <span id="reelDur">0:00</span></span>
-            <div class="reel-progress" id="reelProgress" role="slider" tabindex="0" aria-label="Seek"
-              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div class="reel-progress-fill" id="reelProgressFill"></div>
-              <div class="reel-progress-head" id="reelProgressHead"></div>
-            </div>
-            <button class="reel-ctrl" id="reelMuteBtn" type="button" aria-label="Mute"><svg class="ic" aria-hidden="true"><use href="#i-volume-high"/></svg></button>
-            <button class="reel-ctrl" id="reelFsBtn" type="button" aria-label="Fullscreen"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
-          </div>
+          <div class="reel-spinner"></div>
         </div>
       </div>
       <button class="reel-close" id="reelClose" type="button" aria-label="Close video"><svg class="ic" aria-hidden="true"><use href="#i-xmark"/></svg></button>
@@ -3139,272 +2796,51 @@
         return;
       }
 
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* One film on the site: the official "Beautiful Life" video, played as a
+         YouTube embed. No media files in the repo. */
+      var YT_ID = '5AKRNcBj3Zk';
 
-      /* "single" is the official YouTube video (played via embed — a `yt` id instead of `src`).
-         The live reel + interview hotlink the Wistia 1080p delivery URLs (never downloaded into the repo). */
-      var VIDEOS = {
-        single: {
-          title: 'Beautiful Life',
-          yt: '5AKRNcBj3Zk'
-        },
-        teaser: {
-          title: 'The Live Reel',
-          src: 'https://embed-ssl.wistia.com/deliveries/66b3626fc774596f172947e65850e9e498bd5363.bin',
-          poster: 'assets/reel/teaser-poster.jpg'
-        },
-        interview: {
-          title: 'The Interview',
-          src: 'https://embed-ssl.wistia.com/deliveries/f5dc11d02aadec8b8e5d6ff0583815f7d2b75ac2.bin',
-          poster: 'assets/reel/interview-poster.jpg'
-        }
-      };
-      var resumeAt = { teaser: 0, interview: 0 };
-
-      var loop = document.getElementById('reelLoop');
       var mainScreen = document.getElementById('reelMain');
-      var teaserCard = document.getElementById('reelTeaserCard');
-      var card = document.getElementById('reelInterviewCard');
-      var sprite = document.getElementById('reelSprite');
-      var tick = document.getElementById('reelTick');
       var theater = document.getElementById('reelTheater');
       var frame = document.getElementById('reelFrame');
-      var video = document.getElementById('reelVideo');
-      var titleEl = document.getElementById('reelTheaterTitle');
-      var playBtn = document.getElementById('reelPlayBtn');
-      var muteBtn = document.getElementById('reelMuteBtn');
-      var fsBtn = document.getElementById('reelFsBtn');
       var closeBtn = document.getElementById('reelClose');
-      var curEl = document.getElementById('reelCur');
-      var durEl = document.getElementById('reelDur');
-      var progress = document.getElementById('reelProgress');
-      var progressFill = document.getElementById('reelProgressFill');
-      var progressHead = document.getElementById('reelProgressHead');
-      var errorEl = document.getElementById('reelError');
 
-      var currentKey = null;
       var embed = null;
       var lastFocus = null;
-      var idleTimer = null;
-      var seeking = false;
-      var didScrub = false;
-
-      function fmt(t) {
-        if (!isFinite(t) || t < 0) t = 0;
-        var m = Math.floor(t / 60), s = Math.floor(t % 60);
-        return m + ':' + (s < 10 ? '0' : '') + s;
-      }
-
-      /* =============== A. Live-reel card: lazy ambient loop =============== */
-      var loopLoaded = false;
-      function startLoop() {
-        if (loopLoaded || !loop) return;
-        loopLoaded = true;
-        loop.src = loop.getAttribute('data-src');
-        var p = loop.play();
-        if (p && p.catch) p.catch(function () { });
-      }
-      if (loop && !reduceMotion) {
-        if ('IntersectionObserver' in window && teaserCard) {
-          var lio = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) startLoop();
-              else if (loopLoaded) loop.pause();
-            });
-          }, { rootMargin: '200px 0px 200px 0px', threshold: 0.01 });
-          lio.observe(teaserCard);
-        } else {
-          startLoop();
-        }
-      }
-
-      /* =============== B. Interview scrub card =============== */
-      var FRAMES = 30, COLS = 6, ROWS = 5;
-
-      function showFrame(frac) {
-        if (frac < 0) frac = 0;
-        if (frac > 1) frac = 1;
-        var i = Math.round(frac * (FRAMES - 1));
-        var col = i % COLS, row = Math.floor(i / COLS);
-        sprite.style.backgroundPositionX = (col / (COLS - 1) * 100) + '%';
-        sprite.style.backgroundPositionY = (row / (ROWS - 1) * 100) + '%';
-        tick.style.width = (frac * 100) + '%';
-        card.classList.add('scrubbing');
-        card.classList.add('touched');
-      }
-      function endScrub() {
-        card.classList.remove('scrubbing');
-        tick.style.width = '0%';
-      }
-      function fracFromX(clientX) {
-        var r = card.getBoundingClientRect();
-        return (clientX - r.left) / r.width;
-      }
-
-      if (card) {
-        card.addEventListener('pointermove', function (e) {
-          if (e.pointerType === 'mouse') showFrame(fracFromX(e.clientX));
-        });
-        card.addEventListener('pointerleave', function (e) {
-          if (e.pointerType === 'mouse') endScrub();
-        });
-
-        var tStartX = 0, tStartY = 0, tDecided = false, tHoriz = false;
-        card.addEventListener('touchstart', function (e) {
-          var t = e.touches[0];
-          tStartX = t.clientX; tStartY = t.clientY;
-          tDecided = false; tHoriz = false; didScrub = false;
-        }, { passive: true });
-        card.addEventListener('touchmove', function (e) {
-          var t = e.touches[0];
-          var dx = t.clientX - tStartX, dy = t.clientY - tStartY;
-          if (!tDecided && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-            tDecided = true;
-            tHoriz = Math.abs(dx) > Math.abs(dy);
-          }
-          if (tHoriz) { showFrame(fracFromX(t.clientX)); didScrub = true; }
-        }, { passive: true });
-        card.addEventListener('touchend', function () {
-          if (tHoriz) endScrub();
-        }, { passive: true });
-
-        card.addEventListener('click', function () {
-          if (!didScrub) openTheater('interview');
-        });
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-            e.preventDefault();
-            openTheater('interview');
-          }
-        });
-      }
 
       if (mainScreen) {
-        mainScreen.addEventListener('click', function () { openTheater('single'); });
+        mainScreen.addEventListener('click', function () { openTheater(); });
         mainScreen.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
             e.preventDefault();
-            openTheater('single');
+            openTheater();
           }
         });
       }
 
-      if (teaserCard) {
-        teaserCard.addEventListener('click', function () { openTheater('teaser'); });
-        teaserCard.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-            e.preventDefault();
-            openTheater('teaser');
-          }
-        });
-      }
-
-      /* =============== C. Theater =============== */
-      function setPlayIcon(playing) {
-        playBtn.innerHTML = playing ? '<svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>';
-        playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-      }
-      function setMuteIcon() {
-        var m = video.muted || video.volume === 0;
-        muteBtn.innerHTML = m ? '<svg class="ic" aria-hidden="true"><use href="#i-volume-xmark"/></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-volume-high"/></svg>';
-        muteBtn.setAttribute('aria-label', m ? 'Unmute' : 'Mute');
-      }
-      function updateProgress() {
-        var d = video.duration, c = video.currentTime;
-        var pct = (d && isFinite(d)) ? (c / d * 100) : 0;
-        progressFill.style.width = pct + '%';
-        progressHead.style.left = pct + '%';
-        curEl.textContent = fmt(c);
-        durEl.textContent = fmt(d);
-        progress.setAttribute('aria-valuenow', Math.round(pct));
-      }
-      function showControls() {
-        frame.classList.remove('idle');
-        if (idleTimer) clearTimeout(idleTimer);
-        if (!video.paused && !video.ended) {
-          idleTimer = setTimeout(function () { frame.classList.add('idle'); }, 2500);
-        }
-      }
-      function togglePlay() {
-        if (video.paused) {
-          var p = video.play();
-          if (p && p.catch) p.catch(function () { });
-        } else {
-          video.pause();
-        }
-      }
-      function toggleFs() {
-        if (document.fullscreenElement) {
-          if (document.exitFullscreen) document.exitFullscreen();
-        } else if (frame.requestFullscreen) {
-          frame.requestFullscreen();
-        } else if (video.webkitEnterFullscreen) {
-          video.webkitEnterFullscreen();
-        }
-      }
-      function seekToClientX(clientX) {
-        var r = progress.getBoundingClientRect();
-        var frac = (clientX - r.left) / r.width;
-        frac = frac < 0 ? 0 : (frac > 1 ? 1 : frac);
-        if (video.duration && isFinite(video.duration)) {
-          video.currentTime = frac * video.duration;
-          updateProgress();
-        }
-      }
-      function onMeta() {
-        var startAt = resumeAt[currentKey] || 0;
-        if (startAt > 0 && video.duration && startAt < video.duration - 0.5) {
-          try { video.currentTime = startAt; } catch (e) { }
-        }
-        updateProgress();
-      }
-      function openTheater(key) {
-        var v = VIDEOS[key];
-        if (!v || !theater) return;
-        currentKey = key;
+      /* =============== Theater =============== */
+      function openTheater() {
+        if (!theater || embed) return;
         lastFocus = document.activeElement;
-        titleEl.textContent = v.title;
-        theater.setAttribute('aria-label', v.title + ' — Dixon Hall');
-        errorEl.hidden = true;
-        frame.classList.remove('idle');
         frame.classList.add('buffering');
-        if (v.yt) {
-          frame.classList.add('embed');
-          embed = document.createElement('iframe');
-          embed.className = 'reel-embed';
-          embed.src = 'https://www.youtube-nocookie.com/embed/' + v.yt + '?autoplay=1&playsinline=1&rel=0&color=white';
-          embed.title = v.title + ' — Dixon Hall';
-          embed.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
-          embed.setAttribute('allowfullscreen', '');
-          embed.addEventListener('load', function () { frame.classList.remove('buffering'); });
-          frame.appendChild(embed);
-        } else {
-          video.poster = v.poster;
-          video.muted = false;
-          video.src = v.src;
-          video.load();
-        }
+        embed = document.createElement('iframe');
+        embed.className = 'reel-embed';
+        embed.src = 'https://www.youtube-nocookie.com/embed/' + YT_ID + '?autoplay=1&playsinline=1&rel=0&color=white';
+        embed.title = 'Beautiful Life — Dixon Hall';
+        embed.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
+        embed.setAttribute('allowfullscreen', '');
+        embed.addEventListener('load', function () { frame.classList.remove('buffering'); });
+        frame.appendChild(embed);
         theater.classList.add('show');
         document.body.classList.add('reel-lock');
         void theater.offsetWidth;
         theater.classList.add('open');
-        if (!v.yt) {
-          var p = video.play();
-          if (p && p.catch) p.catch(function () { setPlayIcon(false); });
-          setPlayIcon(!video.paused);
-          setMuteIcon();
-          showControls();
-        }
         setTimeout(function () { if (closeBtn) closeBtn.focus(); }, 60);
       }
       function closeTheater() {
         if (!theater || !theater.classList.contains('show')) return;
-        if (currentKey && !VIDEOS[currentKey].yt) resumeAt[currentKey] = video.currentTime || 0;
-        video.pause();
-        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
         theater.classList.remove('open');
         document.body.classList.remove('reel-lock');
-        if (idleTimer) clearTimeout(idleTimer);
         var finished = false;
         function done() {
           if (finished) return;
@@ -3415,10 +2851,7 @@
             /* Dropping the iframe is what actually stops YouTube playback. */
             if (embed.parentNode) embed.parentNode.removeChild(embed);
             embed = null;
-            frame.classList.remove('embed');
           }
-          video.removeAttribute('src');
-          video.load();
           theater.removeEventListener('transitionend', done);
         }
         theater.addEventListener('transitionend', done);
@@ -3429,79 +2862,12 @@
       }
 
       if (theater) {
-        playBtn.addEventListener('click', togglePlay);
-        muteBtn.addEventListener('click', function () { video.muted = !video.muted; setMuteIcon(); });
-        fsBtn.addEventListener('click', toggleFs);
         closeBtn.addEventListener('click', closeTheater);
-
-        video.addEventListener('play', function () { setPlayIcon(true); showControls(); });
-        video.addEventListener('pause', function () {
-          setPlayIcon(false);
-          frame.classList.remove('idle', 'buffering');
-          if (idleTimer) clearTimeout(idleTimer);
-        });
-        video.addEventListener('timeupdate', updateProgress);
-        video.addEventListener('durationchange', updateProgress);
-        video.addEventListener('loadedmetadata', onMeta);
-        video.addEventListener('volumechange', setMuteIcon);
-        video.addEventListener('waiting', function () { frame.classList.add('buffering'); });
-        video.addEventListener('canplay', function () { frame.classList.remove('buffering'); });
-        video.addEventListener('playing', function () { frame.classList.remove('buffering'); showControls(); });
-        video.addEventListener('ended', function () { setPlayIcon(false); frame.classList.remove('idle'); });
-        video.addEventListener('error', function () { frame.classList.remove('buffering'); errorEl.hidden = false; });
-        video.addEventListener('click', togglePlay);
-
-        progress.addEventListener('pointerdown', function (e) {
-          seeking = true;
-          if (progress.setPointerCapture) { try { progress.setPointerCapture(e.pointerId); } catch (err) { } }
-          seekToClientX(e.clientX);
-          e.preventDefault();
-        });
-        progress.addEventListener('pointermove', function (e) { if (seeking) seekToClientX(e.clientX); });
-        progress.addEventListener('pointerup', function () { seeking = false; });
-        progress.addEventListener('pointercancel', function () { seeking = false; });
-
-        frame.addEventListener('mousemove', showControls);
-        frame.addEventListener('touchstart', showControls, { passive: true });
-
         theater.addEventListener('click', function (e) {
           if (e.target === theater) closeTheater();
         });
-
         document.addEventListener('keydown', function (e) {
-          if (!theater.classList.contains('show')) return;
-          if (e.key === 'Escape') { closeTheater(); return; }
-          if (embed) return; /* the YouTube embed owns every other key */
-          switch (e.key) {
-            case ' ':
-            case 'Spacebar':
-              e.preventDefault();
-              togglePlay();
-              break;
-            case 'ArrowLeft':
-              e.preventDefault();
-              if (video.duration) { video.currentTime = Math.max(0, video.currentTime - 5); updateProgress(); }
-              break;
-            case 'ArrowRight':
-              e.preventDefault();
-              if (video.duration) { video.currentTime = Math.min(video.duration, video.currentTime + 5); updateProgress(); }
-              break;
-            case 'm':
-            case 'M':
-              video.muted = !video.muted;
-              setMuteIcon();
-              break;
-            case 'f':
-            case 'F':
-              toggleFs();
-              break;
-          }
-        });
-
-        document.addEventListener('fullscreenchange', function () {
-          var fs = !!document.fullscreenElement;
-          fsBtn.innerHTML = fs ? '<svg class="ic" aria-hidden="true"><use href="#i-compress"/></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>';
-          fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen' : 'Fullscreen');
+          if (e.key === 'Escape') closeTheater();
         });
       }
     })();

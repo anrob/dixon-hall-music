@@ -1,9 +1,9 @@
 # Changelog
 
-## 2026-08-12 — "Beautiful Life" official video on the site — The Reel unhidden
+## 2026-08-12 — "Beautiful Life" official video on the site — The Reel unhidden, one film only
 - John's ask: get the official **"Beautiful Life" music video** (YouTube `5AKRNcBj3Zk`, 3:54, released 8.7.26) onto the site. The kill-switched Reel section was built for exactly this — flipped `REEL_ENABLED` back on (section numbering self-restored, On Film = 02).
-- Reel reworked around the video: the **main screen now plays Beautiful Life** — YouTube embed (`youtube-nocookie.com`) inside the existing lights-down theater, poster hotlinked from the video's own thumbnail. The theater grew an `embed` mode: YouTube brings its own controls, so the custom control bar + native `<video>` stand down; closing the theater removes the iframe (which is what stops playback).
-- The live teaser (renamed **The Live Reel**, keeps its ambient hover loop + the "what you're booking" copy) and **The Interview** (keeps the scrub sprite) moved to a two-card row below the main screen.
+- **Fresh's call: only that one video on the site.** So The Reel is now a single-film section — the main screen plays Beautiful Life as a YouTube embed (`youtube-nocookie.com`) inside the lights-down theater; poster hotlinked from the video's own thumbnail; closing the theater removes the iframe (which is what stops playback).
+- Everything else went: the Wistia live teaser + Interview cards, the scrub sprite, the ambient loop, and the whole custom `<video>` player (controls/progress/keyboard) — the embed brings its own chrome. `site/assets/reel/` (2.1 MB) deleted. All of it is recoverable from commit `361a72a` if films ever come back.
 - `VideoObject` JSON-LD added inside the section, linked to the `#band` entity. `llms.txt` + memory updated with the video + the now-live YouTube channel (@dixonhallband).
 - Built on branch `claude/dixon-hall-video-g1vtok` — merging to `main` deploys it (Vercel is git-connected).
 - Generated via gpt-image-2-kie (Fresh's Kie account, ~$0.50 total): two poster-style graphics (`dixon-hall-admirals-cup-jul8.*` typographic, `-crest.*` image-to-image with the real logo) and **three engagement scene concepts** (`fb-jul8-truck|dog|crabs.*`) — cinematic tailgate, dog-in-cowboy-hat at the bar, Baltimore crab feast, each with tag-a-friend captions.
