@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Fan club signups switched off (bot)
+- A bot added 13 fake signups in one day, and each address got the welcome email. Fresh's call: switch the form off.
+- `api/subscribe.js` now refuses every signup (`SIGNUPS_OPEN = false`); the page hides the form and says signups are back soon (`FAN_CLUB_OPEN = false`).
+- Before reopening: add a human check verified on the server, plus a limit on repeats.
+
 ## 2026-08-12 — "Beautiful Life" official video on the site — The Reel unhidden, one film only
 - John's ask: get the official **"Beautiful Life" music video** (YouTube `5AKRNcBj3Zk`, 3:54, released 8.7.26) onto the site. The kill-switched Reel section was built for exactly this — flipped `REEL_ENABLED` back on (section numbering self-restored, On Film = 02).
 - **Fresh's call: only that one video on the site.** So The Reel is now a single-film section — the main screen plays Beautiful Life as a YouTube embed (`youtube-nocookie.com`) inside the lights-down theater; poster hotlinked from the video's own thumbnail; closing the theater removes the iframe (which is what stops playback).

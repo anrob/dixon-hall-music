@@ -8,6 +8,11 @@
 const GHL_API_KEY = process.env.GHL_API_KEY;
 const GHL_LOCATION_ID = process.env.GHL_LOCATION_ID;
 
+// Closed 2026-12-25: a bot was adding strangers, who then got the welcome email.
+// Don't reopen without a human check (e.g. Turnstile) verified in this file.
+// The page has a matching FAN_CLUB_OPEN switch in index.html.
+const SIGNUPS_OPEN = false;
+
 const TAGS = ['fan club', 'website'];
 
 function validEmail(s) {
@@ -31,6 +36,11 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.statusCode = 405;
     return res.end(JSON.stringify({ error: 'POST only' }));
+  }
+
+  if (!SIGNUPS_OPEN) {
+    res.statusCode = 503;
+    return res.end(JSON.stringify({ error: 'signups closed' }));
   }
 
   let body = {};

@@ -2971,7 +2971,13 @@
       }
 
       // Fan club form → /api/subscribe → GHL contact (tagged "fan club").
+      // Off while a bot is hitting the form. The matching switch is SIGNUPS_OPEN in api/subscribe.js.
+      var FAN_CLUB_OPEN = false;
       var joinForm = el('joinForm');
+      if (joinForm && !FAN_CLUB_OPEN) {
+        joinForm.style.display = 'none';
+        el('joinMsg').textContent = 'Signups are back soon. Follow @dixonhallband in the meantime.';
+      }
       if (joinForm) {
         joinForm.addEventListener('submit', function (e) {
           e.preventDefault();
